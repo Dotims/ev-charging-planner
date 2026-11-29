@@ -25,12 +25,12 @@ function forecast(): GenerationInterval[] {
 }
 
 async function appWith(carbon: CarbonClient, clock = () => NOW) {
-  const app = await createApp({ db: noDb, carbon, now: () => clock() });
+  const app = createApp({ db: noDb, carbon, now: () => clock() });
   apps.push(app);
   return app;
 }
 
-const apps: Awaited<ReturnType<typeof createApp>>[] = [];
+const apps: ReturnType<typeof createApp>[] = [];
 afterEach(async () => {
   await Promise.all(apps.splice(0).map((app) => app.close()));
 });

@@ -8,10 +8,10 @@ const ME = '7c3f6c1e-2b4a-4d8e-9f10-1a2b3c4d5e6f';
 const OTHER = '0b6f2a9e-5c3d-4e1f-8a7b-9c0d1e2f3a4b';
 
 const pool = new pg.Pool({ connectionString: inject('databaseUrl') });
-let app: Awaited<ReturnType<typeof createApp>>;
+let app: ReturnType<typeof createApp>;
 
 beforeAll(async () => {
-  app = await createApp({ db: pool, carbon: { getGeneration: async () => [] }, now: () => NOW });
+  app = createApp({ db: pool, carbon: { getGeneration: async () => [] }, now: () => NOW });
 });
 afterAll(async () => {
   await app.close();

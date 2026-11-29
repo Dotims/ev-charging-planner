@@ -23,7 +23,7 @@ export interface AppDeps {
   logger?: boolean;
 }
 
-export async function createApp({ db, carbon, now = () => new Date(), logger = false }: AppDeps) {
+export function createApp({ db, carbon, now = () => new Date(), logger = false }: AppDeps) {
   const app = Fastify({ logger }).withTypeProvider<ZodTypeProvider>();
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
@@ -34,7 +34,7 @@ export async function createApp({ db, carbon, now = () => new Date(), logger = f
     }),
   );
 
-  await app.register(swagger, {
+  app.register(swagger, {
     openapi: {
       info: {
         title: 'EV Charging Planner API',
@@ -46,14 +46,14 @@ export async function createApp({ db, carbon, now = () => new Date(), logger = f
     },
     transform: jsonSchemaTransform,
   });
-  await app.register(apiReference, { routePrefix: '/docs' });
+  app.register(apiReference, { routePrefix: '/docs' });
 
   app.get('/', { schema: { hide: true } }, (_request, reply) => reply.redirect('/docs'));
   app.get('/api/health', { schema: { tags: ['health'] } }, async () => ({ status: 'ok' }));
 
-  await app.register(energyRoutes, { energy: createEnergyService({ carbon, now }) });
-  await app.register(chargerRoutes, { db });
-  await app.register(reservationRoutes, { reservations: createReservationService({ db, now }) });
+  app.register(energyRoutes, { energy: createEnergyService({ carbon, now }) });
+  app.register(chargerRoutes, { db });
+  app.register(reservationRoutes, { reservations: createReservationService({ db, now }) });
 
   return app;
 }
