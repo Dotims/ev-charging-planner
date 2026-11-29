@@ -65,6 +65,7 @@ export const pl = {
     title: 'Udział czystej energii co pół godziny',
     subtitle:
       'Zielony pas to najlepsze okno dla wybranego czasu ładowania, przerywana linia to teraz.',
+    best: 'najlepsze okno',
     now: 'teraz',
     tooltip: '{{share}} czystej energii',
   },

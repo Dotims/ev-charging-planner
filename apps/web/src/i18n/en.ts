@@ -69,6 +69,7 @@ export const en: Shape<typeof pl> = {
     title: 'Clean energy share every half hour',
     subtitle:
       'The green band is the best window for the chosen charging time, the dashed line is now.',
+    best: 'best window',
     now: 'now',
     tooltip: '{{share}} clean energy',
   },

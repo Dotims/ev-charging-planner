@@ -23,7 +23,19 @@ export function Layout() {
     <div className="min-h-dvh">
       <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3">
-          <NavLink to="/" className="mr-auto font-display text-xl font-medium">
+          <NavLink
+            to="/"
+            className="mr-auto flex items-center gap-2 text-[1.05rem] font-bold tracking-[-0.02em]"
+          >
+            <svg viewBox="0 0 24 24" className="size-5 text-accent" aria-hidden>
+              <path
+                d="M1 17h6v-5h4V4h4v9h8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinejoin="miter"
+              />
+            </svg>
             {t('app.name')}
           </NavLink>
           <nav
