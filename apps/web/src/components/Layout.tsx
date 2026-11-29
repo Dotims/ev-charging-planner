@@ -8,7 +8,7 @@ import { useTheme, type Theme } from '../lib/theme';
 const NEXT_THEME: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' };
 const THEME_ICON = { system: Laptop, light: Sun, dark: Moon };
 const API_DOCS =
-  import.meta.env.VITE_API_DOCS_URL ?? 'https://ev-charging-planner-api.vercel.app/docs';
+  import.meta.env.VITE_API_DOCS_URL ?? 'https://ev-charging-planner-api-beta.vercel.app/docs';
 
 export function Layout() {
   const { t, i18n } = useTranslation();

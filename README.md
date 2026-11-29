@@ -6,8 +6,8 @@ Aplikacja dla kierowcy auta elektrycznego w Wielkiej Brytanii. Pokazuje:
 - kiedy w ciągu najbliższych 48 godzin najczyściej naładować auto,
 - jak zarezerwować ładowarkę na wybrany termin i zarządzać rezerwacjami.
 
-- Aplikacja: https://ev-charging-planner.vercel.app
-- API: https://ev-charging-planner-api.vercel.app (dokumentacja: `/docs`)
+- Aplikacja: https://ev-charging-planner-mu.vercel.app
+- API: https://ev-charging-planner-api-beta.vercel.app (dokumentacja: `/docs`)
 
 ![Strona z miksem energii](docs/energy.png)
 
