@@ -40,7 +40,7 @@ Monorepo z dwiema niezależnymi aplikacjami. Każda ma własne zależności, loc
 
 ```
 apps/api   Node 24, TypeScript, Fastify, zod, PostgreSQL (pg, czysty SQL)
-apps/web   React 19, TypeScript, Vite, TanStack Query, Tailwind, Recharts, FullCalendar
+apps/web   React 19, TypeScript, Vite, TanStack Query, Tailwind, FullCalendar
 ```
 
 Backend ma trzy warstwy:
@@ -73,7 +73,8 @@ Czasy są w ISO 8601 (UTC). Błędy mają jeden kształt: `{ "error": { "code", 
 - `NO_WINDOW` (404, w prognozie nie ma tylu godzin ciągłych danych),
 - `SLOT_TAKEN` (409, w `details` jest kolidujący termin, najbliższy wolny start i wolne w tym czasie ładowarki),
 - `ALREADY_STARTED` (409),
-- `UPSTREAM_UNAVAILABLE` (502).
+- `UPSTREAM_UNAVAILABLE` (502),
+- `DATABASE_UNAVAILABLE` (503, serwer nie łączy się z bazą; zwykły błąd zapytania zostaje 500).
 
 ## Najważniejsze decyzje
 
@@ -115,14 +116,14 @@ CI w GitHub Actions uruchamia typy, lint, testy (z Postgresem w Dockerze), build
 - Tryb jasny, ciemny i systemowy, bez mignięcia przy starcie.
 - Wersja polska i angielska.
 - Układ od 360 px. Na telefonie kalendarz otwiera się w widoku dnia.
-- Wykres udziału czystej energii co pół godziny z zaznaczonym najlepszym oknem i linią „teraz”.
+- Wykres udziału czystej energii: słupek na każdą półgodzinę, wybrane okno na zielono, minione półgodziny przygaszone. Wartość pokazuje się po najechaniu, a strzałki na klawiaturze przechodzą między półgodzinami. Wykres to zwykłe elementy HTML, bez biblioteki do wykresów.
 - Przycisk „Zarezerwuj ładowarkę na ten czas” przenosi najlepsze okno do formularza. Zaznaczenie przedziału w kalendarzu też wypełnia formularz.
 - Przy zajętym terminie: najbliższy wolny start tej ładowarki i lista ładowarek wolnych w tym czasie, każde jednym kliknięciem.
 - Prognoza czystej energii dla terminu wybranego w formularzu.
 - Eksport moich rezerwacji do pliku .ics (kalendarz) i CSV.
 - Dokumentacja API (OpenAPI) pod `/docs`.
 - Kolory źródeł sprawdzone pod kątem daltonizmu. Dane z wykresów są też w tabeli.
-- Kalendarz i wykres ładują się dopiero wtedy, gdy są potrzebne.
+- Kalendarz ładuje się dopiero na stronie rezerwacji.
 
 ## Co bym zrobił dalej
 
