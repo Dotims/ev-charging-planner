@@ -5,7 +5,6 @@ type Shape<T> = { [K in keyof T]: T[K] extends string ? string : Shape<T[K]> };
 export const en: Shape<typeof pl> = {
   app: {
     name: 'Charge planner',
-    tagline: 'Charge your car when the British grid is at its cleanest',
     source: 'Mix data: Carbon Intensity API (NESO)',
     apiDocs: 'API docs',
   },
@@ -40,7 +39,7 @@ export const en: Shape<typeof pl> = {
     other: 'Other',
   },
   energy: {
-    title: 'The UK energy mix',
+    title: 'The energy mix for three days',
     subtitle:
       'Average share of each source in electricity generation for each of three days, midnight to midnight UK time. Clean sources: wind, hydro, solar, nuclear and biomass.',
     clean: 'clean energy',
@@ -56,22 +55,25 @@ export const en: Shape<typeof pl> = {
     total: 'Clean in total',
   },
   window: {
-    title: 'When to charge?',
-    subtitle: 'The cleanest window in the forecast for the next 48 hours.',
+    title: 'When should you charge?',
+    subtitle:
+      'The cleanest hours in the British grid forecast for the next 48 hours. All times are UK time.',
     hoursLabel: 'How long do you charge?',
-    best: 'Best time to charge',
-    share: '{{share}} clean energy',
-    better: '{{diff}} points above the 48-hour average ({{average}})',
+    from: 'Start',
+    to: 'End',
+    clean: 'Clean energy',
+    better: '{{diff}} points above the average ({{average}})',
     same: 'the same as the 48-hour average',
     book: 'Book a charger for this time',
   },
   timeline: {
-    title: 'Clean energy share every half hour',
-    subtitle:
-      'The green band is the best window for the chosen charging time, the dashed line is now.',
-    best: 'best window',
+    label:
+      'Clean energy share in every half hour. The left and right arrow keys move between half hours.',
     now: 'now',
     tooltip: '{{share}} clean energy',
+    keyBest: 'chosen window',
+    keyOther: 'other half hours',
+    keyPast: 'already past',
   },
   reservations: {
     title: 'Charger reservations',
@@ -86,7 +88,7 @@ export const en: Shape<typeof pl> = {
     duration: 'Charging time',
     range: 'Time: {{range}} (UK time)',
     forecast: 'Forecast for this time: {{share}} clean energy.',
-    fromWindow: 'I filled in the best window. Pick a charger and book.',
+    fromWindow: 'The time comes from the best window. Pick a charger and book.',
     submit: 'Book',
     submitting: 'Booking…',
     past: 'This time has passed, pick a later one.',
@@ -102,11 +104,17 @@ export const en: Shape<typeof pl> = {
   },
   calendar: {
     week: '7 days',
+    day: 'Day',
+    list: 'List',
+    today: 'Today',
+    prev: 'Earlier',
+    next: 'Later',
+    views: 'Calendar view',
     title: 'Occupancy calendar',
     hint: 'Select a range in the calendar to put it in the form.',
     all: 'All',
-    mine: 'Yours',
-    taken: 'taken',
+    keyMine: 'Your booking',
+    keyOther: 'booked by others',
     pastSelection: 'That range is in the past.',
   },
   mine: {
@@ -131,6 +139,8 @@ export const en: Shape<typeof pl> = {
   },
   errors: {
     UPSTREAM_UNAVAILABLE: 'The British energy data API is not answering. Try again in a moment.',
+    DATABASE_UNAVAILABLE:
+      'Bookings are unavailable right now because the server cannot reach its database. Try again in a few minutes.',
     NO_WINDOW:
       'The forecast has no {{hours}} h of continuous data now. Pick a shorter charge or try later.',
     START_IN_PAST: 'This time has passed, pick a later one.',

@@ -22,6 +22,27 @@ export const errorResponseSchema = z.object({
   }),
 });
 
+// Codes pg gives when it cannot reach or log in to the database, as opposed to a failed query.
+const DATABASE_DOWN = new Set([
+  'ECONNREFUSED',
+  'ECONNRESET',
+  'ENOTFOUND',
+  'EAI_AGAIN',
+  'ETIMEDOUT',
+  '28000',
+  '28P01',
+  '3D000',
+  '57P01',
+  '57P03',
+]);
+
+export function isDatabaseDown(error: { code?: unknown; message?: unknown }): boolean {
+  return (
+    DATABASE_DOWN.has(String(error.code)) ||
+    /timeout exceeded when trying to connect|Connection terminated/.test(String(error.message))
+  );
+}
+
 export function errorHandler(error: FastifyError, request: FastifyRequest, reply: FastifyReply) {
   if (error instanceof AppError) {
     if (error.statusCode >= 500) request.log.error({ err: error.cause ?? error }, error.message);
@@ -44,6 +65,11 @@ export function errorHandler(error: FastifyError, request: FastifyRequest, reply
       .send({ error: { code: 'BAD_REQUEST', message: error.message } });
   }
   request.log.error(error);
+  if (isDatabaseDown(error)) {
+    return reply.status(503).send({
+      error: { code: 'DATABASE_UNAVAILABLE', message: 'The database is not reachable' },
+    });
+  }
   return reply
     .status(500)
     .send({ error: { code: 'INTERNAL_ERROR', message: 'Something went wrong' } });

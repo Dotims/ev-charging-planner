@@ -1,7 +1,6 @@
 export const pl = {
   app: {
     name: 'Planer ładowania',
-    tagline: 'Ładuj auto wtedy, gdy brytyjska sieć jest najczystsza',
     source: 'Dane o miksie: Carbon Intensity API (NESO)',
     apiDocs: 'Dokumentacja API',
   },
@@ -36,7 +35,7 @@ export const pl = {
     other: 'Inne',
   },
   energy: {
-    title: 'Miks energii w Wielkiej Brytanii',
+    title: 'Miks energii na trzy dni',
     subtitle:
       'Średni udział źródeł w produkcji prądu w każdym z trzech dni, od północy do północy czasu UK. Czyste źródła: wiatr, woda, słońce, atom i biomasa.',
     clean: 'czystej energii',
@@ -52,22 +51,25 @@ export const pl = {
     total: 'Czyste razem',
   },
   window: {
-    title: 'Kiedy ładować?',
-    subtitle: 'Najczystsze okno w prognozie na najbliższe 48 godzin.',
+    title: 'Kiedy naładować auto?',
+    subtitle:
+      'Najczystsze godziny w prognozie brytyjskiej sieci na najbliższe 48 godzin. Godziny podajemy w czasie UK.',
     hoursLabel: 'Jak długo ładujesz?',
-    best: 'Najlepiej ładować',
-    share: '{{share}} czystej energii',
-    better: 'o {{diff}} p.p. więcej niż średnio w tych 48 godzinach ({{average}})',
+    from: 'Początek',
+    to: 'Koniec',
+    clean: 'Czysta energia',
+    better: 'o {{diff}} p.p. więcej niż średnio ({{average}})',
     same: 'tyle co średnio w tych 48 godzinach',
     book: 'Zarezerwuj ładowarkę na ten czas',
   },
   timeline: {
-    title: 'Udział czystej energii co pół godziny',
-    subtitle:
-      'Zielony pas to najlepsze okno dla wybranego czasu ładowania, przerywana linia to teraz.',
-    best: 'najlepsze okno',
+    label:
+      'Udział czystej energii w każdej półgodzinie. Strzałki w lewo i w prawo przechodzą między półgodzinami.',
     now: 'teraz',
     tooltip: '{{share}} czystej energii',
+    keyBest: 'wybrane okno',
+    keyOther: 'pozostałe półgodziny',
+    keyPast: 'już minęły',
   },
   reservations: {
     title: 'Rezerwacje ładowarek',
@@ -82,7 +84,7 @@ export const pl = {
     duration: 'Czas ładowania',
     range: 'Termin: {{range}} (czas UK)',
     forecast: 'Prognoza na ten termin: {{share}} czystej energii.',
-    fromWindow: 'Wpisałem termin z najlepszego okna. Wybierz ładowarkę i zarezerwuj.',
+    fromWindow: 'Termin pochodzi z najlepszego okna. Wybierz ładowarkę i zarezerwuj.',
     submit: 'Zarezerwuj',
     submitting: 'Rezerwuję…',
     past: 'Ten termin już minął, wybierz późniejszą godzinę.',
@@ -98,11 +100,17 @@ export const pl = {
   },
   calendar: {
     week: '7 dni',
+    day: 'Dzień',
+    list: 'Lista',
+    today: 'Dziś',
+    prev: 'Wcześniej',
+    next: 'Później',
+    views: 'Widok kalendarza',
     title: 'Kalendarz zajętości',
     hint: 'Zaznacz przedział w kalendarzu, żeby wpisać go do formularza.',
     all: 'Wszystkie',
-    mine: 'Twoja',
-    taken: 'zajęta',
+    keyMine: 'Twoja rezerwacja',
+    keyOther: 'zajęte przez innych',
     pastSelection: 'Ten przedział już minął.',
   },
   mine: {
@@ -128,6 +136,8 @@ export const pl = {
   errors: {
     UPSTREAM_UNAVAILABLE:
       'Brytyjskie API z danymi o energii chwilowo nie odpowiada. Spróbuj za chwilę.',
+    DATABASE_UNAVAILABLE:
+      'Rezerwacje są chwilowo niedostępne, bo serwer nie łączy się z bazą danych. Spróbuj za kilka minut.',
     NO_WINDOW:
       'Prognoza nie ma teraz {{hours}} h ciągłych danych. Wybierz krótsze ładowanie albo spróbuj później.',
     START_IN_PAST: 'Ten termin już minął, wybierz późniejszą godzinę.',
