@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { useCancelReservation, useMyReservations } from '../../api/queries';
 import type { Charger, Reservation } from '../../api/types';
-import { Card, ConfirmDialog, ErrorNotice, Skeleton } from '../../components/ui';
+import { buttonClass } from '../../components/button';
+import { ConfirmDialog, ErrorNotice, Section, Skeleton } from '../../components/ui';
 import { useErrorText } from '../../components/error-text';
 import { download } from '../../lib/download';
 import { formatRange } from '../../lib/time';
@@ -64,14 +65,14 @@ export function MyReservations({ chargers }: { chargers: Charger[] }) {
             {range(reservation)} ({t('common.ukTime')}) · {charger?.location}
           </p>
         </div>
-        <span className="rounded-sm bg-surface-2 px-2.5 py-0.5 text-xs">
+        <span className="rounded-md border border-line px-2 py-0.5 text-xs text-muted">
           {t(`status.${reservation.status}`)}
         </span>
         {reservation.status === 'upcoming' && (
           <button
             type="button"
             onClick={() => setToCancel(reservation)}
-            className="rounded-sm px-3 py-1.5 text-sm font-medium text-danger hover:bg-danger-soft"
+            className="rounded-md px-3 py-1.5 text-sm font-medium text-danger hover:bg-danger-soft"
           >
             {t('mine.cancel')}
           </button>
@@ -81,14 +82,12 @@ export function MyReservations({ chargers }: { chargers: Charger[] }) {
   };
 
   return (
-    <Card>
-      <div className="mb-2 flex flex-wrap items-center gap-2">
-        <div className="mr-auto">
-          <h2 className="font-display text-xl font-semibold">{t('mine.title')}</h2>
-          <p className="mt-1 text-sm text-muted">{t('mine.note')}</p>
-        </div>
-        {all.length > 0 && (
-          <>
+    <Section
+      title={t('mine.title')}
+      subtitle={t('mine.note')}
+      actions={
+        all.length > 0 && (
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() =>
@@ -98,7 +97,7 @@ export function MyReservations({ chargers }: { chargers: Charger[] }) {
                   reservationsCsv(all, chargers),
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-sm border border-line px-3 py-1.5 text-sm hover:bg-surface-2"
+              className={buttonClass.quiet}
             >
               <Download size={14} aria-hidden /> {t('mine.exportCsv')}
             </button>
@@ -111,14 +110,14 @@ export function MyReservations({ chargers }: { chargers: Charger[] }) {
                   reservationsIcs(all, chargers),
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-sm border border-line px-3 py-1.5 text-sm hover:bg-surface-2"
+              className={buttonClass.quiet}
             >
               <CalendarPlus size={14} aria-hidden /> {t('mine.exportIcs')}
             </button>
-          </>
-        )}
-      </div>
-
+          </div>
+        )
+      }
+    >
       {mine.isError ? (
         <ErrorNotice message={errorText(mine.error)} onRetry={() => void mine.refetch()} />
       ) : mine.isPending ? (
@@ -155,6 +154,6 @@ export function MyReservations({ chargers }: { chargers: Charger[] }) {
         onConfirm={confirmCancel}
         onClose={() => setToCancel(null)}
       />
-    </Card>
+    </Section>
   );
 }

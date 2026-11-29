@@ -27,7 +27,8 @@ describe('the energy page', () => {
   it('shows the cleanest window for three hours with its share and the comparison', async () => {
     renderWithApp(<EnergyPage />);
     expect(await screen.findByText('jutro 01:00–04:00')).toBeInTheDocument();
-    expect(screen.getByText('84% czystej energii')).toBeInTheDocument();
+    const clean = screen.getByText('Czysta energia').parentElement!;
+    expect(within(clean).getByText('84%')).toBeInTheDocument();
     expect(screen.getByText(/o 15 p\.p\. więcej niż średnio/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Zarezerwuj ładowarkę/ })).toHaveAttribute(
       'href',

@@ -5,18 +5,22 @@
 
 :root {
   color-scheme: light;
-  --bg: #f4f3ee;
+  --bg: #f3f2ed;
   --surface: #fbfaf7;
-  --surface-2: #ecebe4;
-  --text: #1b1d1a;
-  --muted: #61655f;
-  --line: #dcdbd2;
+  --surface-2: #ebeae3;
+  --text: #191b18;
+  --muted: #5f635d;
+  --line: #dfded6;
+  --line-strong: #c4c3ba;
+  /* Green means clean energy: data, the best window and the action that books it. */
   --accent: #1d6b45;
-  --accent-soft: #e2eee5;
-  --accent-text: #ffffff;
+  --accent-soft: #e1ede4;
+  --action: #1d6b45;
+  --action-text: #ffffff;
+  --bar: #cdd1cb;
   --danger: #b42318;
-  --danger-soft: #fef0ee;
-  --warning-soft: #fff7e0;
+  --danger-soft: #fbeeec;
+  --warning: #b77b00;
 
   /* Validated with the dataviz palette script: clean sources in colour, the rest in greys. */
   --fuel-wind: #00b894;
@@ -28,6 +32,16 @@
   --fuel-other: #d5dad6;
   --fuel-gas: #858c88;
   --fuel-coal: #4a514d;
+  /* Text printed inside a segment: whichever of the two reads better on its fill. */
+  --ink-wind: #0d0f0e;
+  --ink-hydro: #0d0f0e;
+  --ink-solar: #0d0f0e;
+  --ink-nuclear: #ffffff;
+  --ink-biomass: #ffffff;
+  --ink-imports: #0d0f0e;
+  --ink-other: #0d0f0e;
+  --ink-gas: #0d0f0e;
+  --ink-coal: #ffffff;
 
   --charger-1: #257de0;
   --charger-2: #f47230;
@@ -37,18 +51,21 @@
 
 .dark {
   color-scheme: dark;
-  --bg: #0f1110;
-  --surface: #161917;
-  --surface-2: #1f2320;
-  --text: #e8e7e1;
-  --muted: #9c9f98;
-  --line: #2b2f2b;
+  --bg: #0d0f0e;
+  --surface: #141715;
+  --surface-2: #1c201d;
+  --text: #ebeae4;
+  --muted: #9a9d96;
+  --line: #242825;
+  --line-strong: #363b37;
   --accent: #7cc79c;
-  --accent-soft: #19281f;
-  --accent-text: #0d1a12;
+  --accent-soft: #16261c;
+  --action: #287a4f;
+  --action-text: #ffffff;
+  --bar: #343b36;
   --danger: #f97066;
-  --danger-soft: #3a1714;
-  --warning-soft: #33290f;
+  --danger-soft: #2e1412;
+  --warning: #d9a03a;
 
   --fuel-wind: #00a888;
   --fuel-hydro: #338ced;
@@ -59,6 +76,15 @@
   --fuel-other: #434a46;
   --fuel-gas: #858c88;
   --fuel-coal: #b6bdb9;
+  --ink-wind: #0d0f0e;
+  --ink-hydro: #0d0f0e;
+  --ink-solar: #0d0f0e;
+  --ink-nuclear: #0d0f0e;
+  --ink-biomass: #0d0f0e;
+  --ink-imports: #ffffff;
+  --ink-other: #ffffff;
+  --ink-gas: #0d0f0e;
+  --ink-coal: #0d0f0e;
 
   --charger-1: #338ced;
   --charger-2: #e76624;
@@ -73,12 +99,15 @@
   --color-fg: var(--text);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --color-accent-text: var(--accent-text);
+  --color-action: var(--action);
+  --color-action-text: var(--action-text);
+  --color-bar: var(--bar);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
-  --color-warning-soft: var(--warning-soft);
+  --color-warning: var(--warning);
   --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -89,9 +118,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+/* Large standalone figures keep proportional digits; columns use tabular-nums. */
+.figure {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 :focus-visible {
@@ -99,40 +130,99 @@ body {
   outline-offset: 2px;
 }
 
-/* FullCalendar reads its colours from these variables. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* FullCalendar: colours from its variables, the rest restyled to match the app. */
 .fc {
   --fc-border-color: var(--line);
-  --fc-page-bg-color: var(--surface);
+  --fc-page-bg-color: var(--bg);
   --fc-neutral-bg-color: var(--surface-2);
-  --fc-today-bg-color: color-mix(in srgb, var(--accent) 7%, transparent);
+  --fc-today-bg-color: color-mix(in srgb, var(--accent) 6%, transparent);
   --fc-now-indicator-color: var(--danger);
   --fc-highlight-color: color-mix(in srgb, var(--accent) 22%, transparent);
-  --fc-button-bg-color: var(--surface-2);
-  --fc-button-border-color: var(--line);
-  --fc-button-text-color: var(--text);
-  --fc-button-hover-bg-color: var(--line);
-  --fc-button-hover-border-color: var(--line);
-  --fc-button-active-bg-color: var(--accent);
-  --fc-button-active-border-color: var(--accent);
   --fc-list-event-hover-bg-color: var(--surface-2);
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
 }
-.fc .fc-button-primary:not(:disabled).fc-button-active {
-  color: var(--accent-text);
+.fc-theme-standard .fc-scrollgrid {
+  border: 0;
 }
-.fc .fc-toolbar-title {
-  font-size: 1.15rem;
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-color: var(--line);
+}
+.fc .fc-col-header-cell {
+  border-width: 0 0 1px;
+}
+.fc .fc-col-header-cell-cushion {
+  padding: 0.6rem 0.25rem;
   font-weight: 500;
+  color: var(--muted);
 }
-.fc .fc-button {
-  font-size: 0.8rem;
-  padding: 0.3rem 0.6rem;
-  text-transform: none;
+.fc .fc-day-today .fc-col-header-cell-cushion {
+  color: var(--text);
+  font-weight: 600;
 }
-.fc .ev-other {
+.fc .fc-timegrid-slot {
+  height: 1.75rem;
+}
+.fc .fc-timegrid-slot-minor {
+  border-top-color: transparent;
+}
+.fc .fc-timegrid-slot-label {
+  border: 0;
+  vertical-align: top;
+}
+.fc .fc-timegrid-slot-label-cushion {
+  padding: 0 0.6rem 0 0;
+  margin-top: -0.55rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.fc .fc-timegrid-axis {
+  border: 0;
+}
+.fc .fc-timegrid-now-indicator-line {
+  border-width: 2px 0 0;
+}
+.fc .fc-timegrid-now-indicator-arrow {
+  display: none;
+}
+.fc .fc-v-event {
+  border-width: 0 0 0 3px;
+  border-radius: 3px;
+  box-shadow: none;
+}
+.fc .fc-v-event .fc-event-main {
+  padding: 0.2rem 0.35rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+.fc .fc-v-event.ev-mine .fc-event-main {
+  color: #ffffff;
+  font-weight: 600;
+}
+.fc .fc-event-time {
+  font-variant-numeric: tabular-nums;
   opacity: 0.8;
 }
-.fc .ev-mine {
-  box-shadow: 0 0 0 2px var(--surface);
+.fc .fc-highlight {
+  border-radius: 3px;
+}
+.fc .fc-list {
+  border: 0;
+}
+.fc .fc-list-day-cushion {
+  background: var(--surface-2);
   font-weight: 600;
+}
+.fc .fc-list-event-dot {
+  border-radius: 0;
 }

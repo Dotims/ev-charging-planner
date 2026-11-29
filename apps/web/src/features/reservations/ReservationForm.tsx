@@ -5,7 +5,8 @@ import { toast } from 'sonner';
 import { ApiError } from '../../api/client';
 import { useCreateReservation, useTimeline } from '../../api/queries';
 import type { Charger, SlotTakenDetails } from '../../api/types';
-import { Card, ErrorNotice, HoursPicker } from '../../components/ui';
+import { buttonClass } from '../../components/button';
+import { ErrorNotice, HoursPicker, Panel } from '../../components/ui';
 import { useErrorText } from '../../components/error-text';
 import { percent } from '../../lib/format';
 import {
@@ -104,19 +105,19 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
       : null;
 
   return (
-    <Card>
-      <h2 className="mb-5 font-display text-xl font-semibold">{t('form.title')}</h2>
+    <Panel>
+      <h2 className="mb-5 text-xl font-semibold tracking-tight">{t('form.title')}</h2>
       {prefill.fromWindow && (
-        <p className="mb-4 rounded-sm bg-accent-soft px-3 py-2 text-sm">{t('form.fromWindow')}</p>
+        <p className="mb-5 border-l-2 border-accent pl-3 text-sm">{t('form.fromWindow')}</p>
       )}
       <form onSubmit={submit} className="space-y-5" noValidate>
         <fieldset>
-          <legend className="mb-2 text-sm font-medium">{t('form.charger')}</legend>
+          <legend className="mb-2 text-sm text-muted">{t('form.charger')}</legend>
           <div className="grid gap-2">
             {chargers.map((option, index) => (
               <label
                 key={option.id}
-                className="flex cursor-pointer items-center gap-3 rounded-sm border border-line p-3 has-checked:border-accent has-checked:bg-accent-soft/50 has-focus-visible:outline-2 has-focus-visible:outline-accent"
+                className="flex cursor-pointer items-center gap-3 rounded-md border border-line px-3 py-2.5 transition-colors hover:border-line-strong has-checked:border-fg has-checked:bg-surface-2 has-focus-visible:outline-2 has-focus-visible:outline-accent"
               >
                 <input
                   type="radio"
@@ -144,7 +145,7 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
         </fieldset>
 
         <div className="grid grid-cols-2 gap-3">
-          <label className="text-sm font-medium">
+          <label className="text-sm text-muted">
             {t('form.date')}
             <input
               type="date"
@@ -152,16 +153,16 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
               min={today}
               max={lastDay}
               onChange={(event) => change(setDate)(event.target.value)}
-              className="mt-1 block w-full rounded-sm border border-line bg-surface px-3 py-2 font-normal"
+              className="mt-1.5 block w-full rounded-md border border-line bg-bg px-3 py-2 text-fg tabular-nums hover:border-line-strong"
               required
             />
           </label>
-          <label className="text-sm font-medium">
+          <label className="text-sm text-muted">
             {t('form.start')}
             <select
               value={time}
               onChange={(event) => change(setTime)(event.target.value)}
-              className="mt-1 block w-full rounded-sm border border-line bg-surface px-3 py-2 font-normal"
+              className="mt-1.5 block w-full rounded-md border border-line bg-bg px-3 py-2 text-fg tabular-nums hover:border-line-strong"
             >
               {(times.includes(time) ? times : [time, ...times]).map((slot) => (
                 <option key={slot} value={slot}>
@@ -180,8 +181,10 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
         />
 
         {start && end && (
-          <div className="space-y-1 text-sm" aria-live="polite">
-            <p>{t('form.range', { range: formatRange(start, end, i18n.language, days) })}</p>
+          <div className="space-y-1 border-t border-line pt-4 text-sm" aria-live="polite">
+            <p className="font-medium">
+              {t('form.range', { range: formatRange(start, end, i18n.language, days) })}
+            </p>
             {forecast !== null && (
               <p className="text-muted">
                 {t('form.forecast', { share: percent(forecast, i18n.language) })}
@@ -207,12 +210,12 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
         <button
           type="submit"
           disabled={create.isPending || inPast || !start}
-          className="w-full rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-accent-text hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          className={`${buttonClass.primary} w-full`}
         >
           {create.isPending ? t('form.submitting') : t('form.submit')}
         </button>
       </form>
-    </Card>
+    </Panel>
   );
 }
 
@@ -244,7 +247,7 @@ function ConflictNotice({
   const free = chargers.filter((candidate) => details.freeChargerIds.includes(candidate.id));
 
   return (
-    <div role="alert" className="space-y-3 rounded-sm bg-danger-soft p-4 text-sm">
+    <div role="alert" className="space-y-3 border-l-2 border-danger bg-danger-soft p-4 text-sm">
       <p className="font-semibold">
         {t('conflict.title', { charger: `${charger.code} ${charger.name}` })}
       </p>
@@ -258,7 +261,7 @@ function ConflictNotice({
       <button
         type="button"
         onClick={() => onTakeStart(details.nextFreeStart)}
-        className="block rounded-sm bg-surface px-3 py-2 text-left font-medium hover:bg-surface-2"
+        className="block rounded-md border border-line bg-surface px-3 py-2 text-left font-medium hover:border-line-strong"
       >
         {t('conflict.next', { range: range(details.nextFreeStart, nextEnd) })}
       </button>
@@ -271,7 +274,7 @@ function ConflictNotice({
                 key={option.id}
                 type="button"
                 onClick={() => onTakeCharger(option.id)}
-                className="rounded-sm bg-surface px-3 py-1.5 font-medium hover:bg-surface-2"
+                className="rounded-md border border-line bg-surface px-3 py-1.5 font-medium hover:border-line-strong"
               >
                 {option.code} · {option.name}
               </button>

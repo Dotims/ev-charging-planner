@@ -1,110 +1,142 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { ArrowRight } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import type { BestWindow } from '../../api/types';
-import { Card, ErrorNotice, HoursPicker, SectionTitle, Skeleton } from '../../components/ui';
+import type { BestWindow, Timeline } from '../../api/types';
+import { buttonClass } from '../../components/button';
+import { ErrorNotice, HoursPicker, Skeleton } from '../../components/ui';
 import { useErrorText } from '../../components/error-text';
 import { percent } from '../../lib/format';
-import { formatDate, formatRange, rangeParts } from '../../lib/time';
+import { formatRange, rangeParts } from '../../lib/time';
+import { CleanTimeline } from './CleanTimeline';
 
+/** The page's answer first: when to charge for the chosen time, and the forecast behind it. */
 export function BestWindowCard({
   hours,
   onHoursChange,
   query,
+  timeline,
 }: {
   hours: number;
   onHoursChange: (hours: number) => void;
   query: UseQueryResult<BestWindow>;
+  timeline: UseQueryResult<Timeline>;
 }) {
   const { t, i18n } = useTranslation();
   const errorText = useErrorText();
+  const locale = i18n.language;
   const days = {
     today: t('day.today'),
     tomorrow: t('day.tomorrow'),
     dayAfterTomorrow: t('day.dayAfterTomorrow'),
   };
   const best = query.data;
+  const parts = best && rangeParts(best.start, best.end, locale, days);
 
   return (
-    <Card>
-      <SectionTitle title={t('window.title')} subtitle={t('window.subtitle')} />
-      <div className="grid gap-6 md:grid-cols-[minmax(0,20rem)_1fr] md:items-center">
+    <section aria-labelledby="window-title">
+      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
+        <header>
+          <h1
+            id="window-title"
+            className="text-[2rem] leading-tight font-semibold tracking-tight sm:text-5xl"
+          >
+            {t('window.title')}
+          </h1>
+          <p className="mt-3 max-w-xl text-muted">{t('window.subtitle')}</p>
+        </header>
         <HoursPicker
           label={t('window.hoursLabel')}
           name="window-hours"
           value={hours}
           onChange={onHoursChange}
         />
-        <div aria-live="polite" aria-busy={query.isFetching}>
-          {query.isError ? (
-            <ErrorNotice
-              message={errorText(query.error, { hours })}
-              onRetry={() => void query.refetch()}
-            />
-          ) : !best ? (
-            <Skeleton className="h-24" />
-          ) : (
-            <div className={`transition-opacity ${query.isPlaceholderData ? 'opacity-50' : ''}`}>
-              <p className="text-sm text-muted">
-                {t('window.best')} · {formatDate(best.start, i18n.language)} · {t('common.ukTime')}
-              </p>
-              <WindowTime start={best.start} end={best.end} days={days} />
-              <p className="mt-2 text-sm">
-                <span className="font-semibold text-accent">
-                  {t('window.share', { share: percent(best.cleanShare, i18n.language) })}
-                </span>
-                <span className="text-muted">
-                  {', '}
-                  {best.cleanShare - best.averageCleanShare >= 0.5
+      </div>
+
+      <div
+        className="mt-10 border-t border-line pt-8"
+        aria-live="polite"
+        aria-busy={query.isFetching}
+      >
+        {query.isError ? (
+          <ErrorNotice
+            message={errorText(query.error, { hours })}
+            onRetry={() => void query.refetch()}
+          />
+        ) : !best || !parts ? (
+          <Skeleton className="h-36" />
+        ) : (
+          <div
+            className={`flex flex-wrap items-end gap-x-14 gap-y-8 transition-opacity ${query.isPlaceholderData ? 'opacity-50' : ''}`}
+          >
+            <p className="sr-only">{formatRange(best.start, best.end, locale, days)}</p>
+            <dl className="grid grid-cols-2 gap-x-10 gap-y-8 sm:flex sm:gap-x-14">
+              <Figure label={t('window.from')} value={parts.from} note={parts.day} day hidden />
+              <Figure
+                label={t('window.to')}
+                value={parts.to}
+                note={parts.endDay ?? parts.day}
+                day
+                hidden
+              />
+              <Figure
+                label={t('window.clean')}
+                value={percent(best.cleanShare, locale)}
+                note={
+                  best.cleanShare - best.averageCleanShare >= 0.5
                     ? t('window.better', {
                         diff: Math.round(best.cleanShare - best.averageCleanShare),
-                        average: percent(best.averageCleanShare, i18n.language),
+                        average: percent(best.averageCleanShare, locale),
                       })
-                    : t('window.same')}
-                </span>
-              </p>
-              <Link
-                to={`/reservations?start=${encodeURIComponent(best.start)}&hours=${best.hours}`}
-                className="mt-5 inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-accent-text transition-opacity hover:opacity-90"
-              >
-                {t('window.book')} <ArrowRight size={16} aria-hidden />
-              </Link>
-            </div>
-          )}
-        </div>
+                    : t('window.same')
+                }
+              />
+            </dl>
+            <Link
+              to={`/reservations?start=${encodeURIComponent(best.start)}&hours=${best.hours}`}
+              className={`${buttonClass.primary} lg:ml-auto`}
+            >
+              {t('window.book')} <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+        )}
       </div>
-    </Card>
+
+      <div className="mt-12">
+        {timeline.isError ? (
+          <ErrorNotice
+            message={errorText(timeline.error)}
+            onRetry={() => void timeline.refetch()}
+          />
+        ) : !timeline.data ? (
+          <Skeleton className="h-64" />
+        ) : (
+          <CleanTimeline timeline={timeline.data} best={best} />
+        )}
+      </div>
+    </section>
   );
 }
 
-function WindowTime({
-  start,
-  end,
-  days,
+function Figure({
+  label,
+  value,
+  note,
+  day = false,
+  hidden = false,
 }: {
-  start: string;
-  end: string;
-  days: Parameters<typeof formatRange>[3];
+  label: string;
+  value: string;
+  note: ReactNode;
+  day?: boolean;
+  hidden?: boolean;
 }) {
-  const { i18n } = useTranslation();
-  const parts = rangeParts(start, end, i18n.language, days);
   return (
-    <p className="mt-1">
-      <span className="sr-only">{formatRange(start, end, i18n.language, days)}</span>
-      <span aria-hidden className="flex flex-wrap items-baseline gap-x-3">
-        <span className="first-letter:uppercase text-lg text-muted">{parts.day}</span>
-        <span className="font-display text-5xl font-medium sm:text-6xl">
-          {parts.from}
-          <span className="px-2 text-muted">–</span>
-          {parts.endDay && (
-            <span className="pr-2 text-lg font-normal tracking-normal text-muted">
-              {parts.endDay}
-            </span>
-          )}
-          {parts.to}
-        </span>
-      </span>
-    </p>
+    <div aria-hidden={hidden || undefined} className="min-w-0">
+      <dt className="text-sm text-muted">{label}</dt>
+      <dd className="figure mt-3 text-5xl sm:text-6xl">{value}</dd>
+      <dd className={`mt-3 text-sm text-muted ${day ? 'first-letter:uppercase' : ''}`}>{note}</dd>
+    </div>
   );
 }

@@ -29,12 +29,12 @@ export function ReservationsPage() {
   const [prefill, setPrefill] = useState(() => ({ ...prefillFrom(params), key: 0 }));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-16">
       <header>
-        <h1 className="font-display text-3xl font-semibold sm:text-4xl">
+        <h1 className="text-[2rem] leading-tight font-semibold tracking-tight sm:text-5xl">
           {t('reservations.title')}
         </h1>
-        <p className="mt-2 max-w-3xl text-sm text-muted">{t('reservations.subtitle')}</p>
+        <p className="mt-3 max-w-2xl text-muted">{t('reservations.subtitle')}</p>
       </header>
       {chargers.isError ? (
         <ErrorNotice message={errorText(chargers.error)} onRetry={() => void chargers.refetch()} />
@@ -42,7 +42,7 @@ export function ReservationsPage() {
         <Skeleton className="h-96" />
       ) : (
         <>
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
             <ReservationForm key={prefill.key} chargers={chargers.data} prefill={prefill} />
             <ReservationCalendar
               chargers={chargers.data}
