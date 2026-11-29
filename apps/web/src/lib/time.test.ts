@@ -17,7 +17,7 @@ describe('UK time', () => {
       'jutro 01:00–04:00',
     );
     expect(formatRange('2026-11-29T21:00:00Z', '2026-11-30T00:00:00Z', 'pl', names, NOW)).toBe(
-      'dziś 21:00–00:00',
+      'dziś 21:00–24:00',
     );
     expect(formatRange('2026-11-29T23:00:00Z', '2026-11-30T01:00:00Z', 'pl', names, NOW)).toBe(
       'dziś 23:00 – jutro 01:00',

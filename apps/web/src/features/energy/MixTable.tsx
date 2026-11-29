@@ -9,11 +9,7 @@ export function MixLegend() {
     <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
       {FUEL_ORDER.map((fuel) => (
         <li key={fuel} className="flex items-center gap-1.5">
-          <span
-            className="size-2.5 rounded-sm"
-            style={{ background: fuelColor(fuel) }}
-            aria-hidden
-          />
+          <span className="size-2.5 shrink-0" style={{ background: fuelColor(fuel) }} aria-hidden />
           {t(`fuel.${fuel}`)}
         </li>
       ))}

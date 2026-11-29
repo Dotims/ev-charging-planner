@@ -52,7 +52,7 @@ export function MyReservations({ chargers }: { chargers: Charger[] }) {
         className="flex flex-wrap items-center gap-3 border-t border-line py-3 first:border-t-0"
       >
         <span
-          className="size-3 shrink-0 rounded-full"
+          className="size-2.5 shrink-0"
           style={{ background: chargerColor(index) }}
           aria-hidden
         />
@@ -64,14 +64,14 @@ export function MyReservations({ chargers }: { chargers: Charger[] }) {
             {range(reservation)} ({t('common.ukTime')}) · {charger?.location}
           </p>
         </div>
-        <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-xs">
+        <span className="rounded-sm bg-surface-2 px-2.5 py-0.5 text-xs">
           {t(`status.${reservation.status}`)}
         </span>
         {reservation.status === 'upcoming' && (
           <button
             type="button"
             onClick={() => setToCancel(reservation)}
-            className="rounded-lg px-3 py-1.5 text-sm font-medium text-danger hover:bg-danger-soft"
+            className="rounded-sm px-3 py-1.5 text-sm font-medium text-danger hover:bg-danger-soft"
           >
             {t('mine.cancel')}
           </button>
@@ -84,7 +84,7 @@ export function MyReservations({ chargers }: { chargers: Charger[] }) {
     <Card>
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <div className="mr-auto">
-          <h2 className="text-lg font-semibold tracking-tight">{t('mine.title')}</h2>
+          <h2 className="font-display text-2xl font-medium">{t('mine.title')}</h2>
           <p className="mt-1 text-sm text-muted">{t('mine.note')}</p>
         </div>
         {all.length > 0 && (
@@ -98,7 +98,7 @@ export function MyReservations({ chargers }: { chargers: Charger[] }) {
                   reservationsCsv(all, chargers),
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-surface-2"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-line px-3 py-1.5 text-sm hover:bg-surface-2"
             >
               <Download size={14} aria-hidden /> {t('mine.exportCsv')}
             </button>
@@ -111,7 +111,7 @@ export function MyReservations({ chargers }: { chargers: Charger[] }) {
                   reservationsIcs(all, chargers),
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm hover:bg-surface-2"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-line px-3 py-1.5 text-sm hover:bg-surface-2"
             >
               <CalendarPlus size={14} aria-hidden /> {t('mine.exportIcs')}
             </button>

@@ -1,12 +1,12 @@
 import type { UseQueryResult } from '@tanstack/react-query';
-import { ArrowRight, Clock } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { BestWindow } from '../../api/types';
 import { Card, ErrorNotice, HoursPicker, SectionTitle, Skeleton } from '../../components/ui';
 import { useErrorText } from '../../components/error-text';
 import { percent } from '../../lib/format';
-import { formatRange } from '../../lib/time';
+import { formatDate, formatRange, rangeParts } from '../../lib/time';
 
 export function BestWindowCard({
   hours,
@@ -46,13 +46,11 @@ export function BestWindowCard({
             <Skeleton className="h-24" />
           ) : (
             <div className={`transition-opacity ${query.isPlaceholderData ? 'opacity-50' : ''}`}>
-              <p className="flex items-center gap-1.5 text-sm text-muted">
-                <Clock size={14} aria-hidden /> {t('window.best')} ({t('common.ukTime')})
+              <p className="text-sm text-muted">
+                {t('window.best')} · {formatDate(best.start, i18n.language)} · {t('common.ukTime')}
               </p>
-              <p className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
-                {formatRange(best.start, best.end, i18n.language, days)}
-              </p>
-              <p className="mt-1 text-sm">
+              <WindowTime start={best.start} end={best.end} days={days} />
+              <p className="mt-2 text-sm">
                 <span className="font-semibold text-accent">
                   {t('window.share', { share: percent(best.cleanShare, i18n.language) })}
                 </span>
@@ -68,7 +66,7 @@ export function BestWindowCard({
               </p>
               <Link
                 to={`/reservations?start=${encodeURIComponent(best.start)}&hours=${best.hours}`}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-text hover:opacity-90"
+                className="mt-5 inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-accent-text transition-opacity hover:opacity-90"
               >
                 {t('window.book')} <ArrowRight size={16} aria-hidden />
               </Link>
@@ -77,5 +75,34 @@ export function BestWindowCard({
         </div>
       </div>
     </Card>
+  );
+}
+
+function WindowTime({
+  start,
+  end,
+  days,
+}: {
+  start: string;
+  end: string;
+  days: Parameters<typeof formatRange>[3];
+}) {
+  const { i18n } = useTranslation();
+  const parts = rangeParts(start, end, i18n.language, days);
+  return (
+    <p className="mt-1">
+      <span className="sr-only">{formatRange(start, end, i18n.language, days)}</span>
+      <span aria-hidden className="flex flex-wrap items-baseline gap-x-3">
+        <span className="first-letter:uppercase text-lg text-muted">{parts.day}</span>
+        <span className="font-display text-5xl font-normal sm:text-6xl">
+          {parts.from}
+          <span className="px-2 text-muted">–</span>
+          {parts.endDay && (
+            <span className="pr-2 font-sans text-lg text-muted">{parts.endDay}</span>
+          )}
+          {parts.to}
+        </span>
+      </span>
+    </p>
   );
 }

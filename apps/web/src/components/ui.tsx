@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-2xl border border-line bg-surface p-4 sm:p-6 ${className}`}>
+    <section className={`rounded-md border border-line bg-surface p-4 sm:p-6 ${className}`}>
       {children}
     </section>
   );
@@ -11,15 +11,15 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
 
 export function SectionTitle({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <header className="mb-4">
-      <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
+    <header className="mb-5">
+      <h2 className="font-display text-2xl font-medium">{title}</h2>
       {subtitle && <p className="mt-1 max-w-3xl text-sm text-muted">{subtitle}</p>}
     </header>
   );
 }
 
 export function Skeleton({ className = '' }: { className?: string }) {
-  return <div aria-hidden className={`animate-pulse rounded-lg bg-surface-2 ${className}`} />;
+  return <div aria-hidden className={`animate-pulse rounded-sm bg-surface-2 ${className}`} />;
 }
 
 export function ErrorNotice({ message, onRetry }: { message: string; onRetry?: () => void }) {
@@ -27,7 +27,7 @@ export function ErrorNotice({ message, onRetry }: { message: string; onRetry?: (
   return (
     <div
       role="alert"
-      className="flex flex-wrap items-center gap-3 rounded-xl bg-danger-soft px-4 py-3 text-sm"
+      className="flex flex-wrap items-center gap-3 rounded-sm bg-danger-soft px-4 py-3 text-sm"
     >
       <span className="flex-1">{message}</span>
       {onRetry && (
@@ -58,7 +58,7 @@ export function HoursPicker({
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-medium">{label}</legend>
-      <div className="grid grid-cols-6 gap-1 rounded-xl bg-surface-2 p-1">
+      <div className="grid grid-cols-6 gap-1 rounded-sm bg-surface-2 p-1">
         {[1, 2, 3, 4, 5, 6].map((hours) => (
           <label key={hours} className="relative">
             <input
@@ -70,7 +70,7 @@ export function HoursPicker({
               className="peer sr-only"
               aria-label={t('common.hours', { count: hours })}
             />
-            <span className="block cursor-pointer rounded-lg py-2 text-center text-sm font-medium text-muted transition peer-checked:bg-surface peer-checked:text-fg peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+            <span className="block cursor-pointer rounded-sm py-2 text-center text-sm font-medium text-muted transition peer-checked:bg-surface peer-checked:text-fg peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
               {t('common.hoursShort', { count: hours })}
             </span>
           </label>
@@ -116,9 +116,9 @@ export function ConfirmDialog({
       }
       onClose={onClose}
       aria-labelledby="confirm-title"
-      className="m-auto w-[min(26rem,calc(100%-2rem))] rounded-2xl border border-line bg-surface p-6 text-fg backdrop:bg-black/40"
+      className="m-auto w-[min(26rem,calc(100%-2rem))] rounded-md border border-line bg-surface p-6 text-fg backdrop:bg-black/40"
     >
-      <h2 id="confirm-title" className="text-base font-semibold">
+      <h2 id="confirm-title" className="font-display text-xl font-medium">
         {title}
       </h2>
       <p className="mt-2 text-sm text-muted">{body}</p>
@@ -126,14 +126,14 @@ export function ConfirmDialog({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg px-4 py-2 text-sm font-medium hover:bg-surface-2"
+          className="rounded-sm px-4 py-2 text-sm font-medium hover:bg-surface-2"
         >
           {cancel}
         </button>
         <button
           type="button"
           onClick={onConfirm}
-          className="rounded-lg bg-danger px-4 py-2 text-sm font-medium text-white dark:text-black"
+          className="rounded-sm bg-danger px-4 py-2 text-sm font-medium text-white dark:text-black"
         >
           {confirm}
         </button>

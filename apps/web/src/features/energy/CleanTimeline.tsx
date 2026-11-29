@@ -125,7 +125,7 @@ function TimelineTooltip({ active, payload }: TooltipContentProps) {
   if (!active || !point) return null;
   const locale = i18n.language;
   return (
-    <div className="rounded-lg border border-line bg-surface px-3 py-2 text-xs shadow-sm">
+    <div className="rounded-sm border border-line bg-surface px-3 py-2 text-xs shadow-sm">
       <p className="text-muted">
         {formatDate(point.from, locale)} {formatTime(point.from, locale)}–
         {formatTime(point.to, locale)}

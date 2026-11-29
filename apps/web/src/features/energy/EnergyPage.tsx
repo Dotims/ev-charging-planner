@@ -26,7 +26,9 @@ export function EnergyPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t('app.tagline')}</h1>
+        <h1 className="max-w-3xl font-display text-3xl font-normal text-balance sm:text-4xl">
+          {t('app.tagline')}
+        </h1>
       </div>
 
       <BestWindowCard hours={hours} onHoursChange={setHours} query={best} />
@@ -44,7 +46,7 @@ export function EnergyPage() {
         ) : (
           <div className="space-y-4">
             {mix.data.stale && (
-              <p role="status" className="rounded-lg bg-warning-soft px-3 py-2 text-sm">
+              <p role="status" className="border-l-2 border-[var(--fuel-solar)] pl-3 text-sm">
                 {t('energy.stale', { time: formatTime(mix.data.generatedAt, i18n.language) })}
               </p>
             )}

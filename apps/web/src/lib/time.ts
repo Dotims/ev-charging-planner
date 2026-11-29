@@ -46,13 +46,28 @@ export function formatRange(
   names: Record<DayLabel, string>,
   now = new Date(),
 ): string {
-  const startDay = formatDay(start, locale, names, now);
-  // A range that ends at midnight still belongs to the day it started.
-  const lastMoment = inUk(end).minus({ milliseconds: 1 }).toISO()!;
-  if (inUk(start).hasSame(inUk(lastMoment), 'day')) {
-    return `${startDay} ${formatTime(start, locale)}–${formatTime(end, locale)}`;
+  const parts = rangeParts(start, end, locale, names, now);
+  if (!parts.endDay) return `${parts.day} ${parts.from}–${parts.to}`;
+  return `${parts.day} ${parts.from} – ${parts.endDay} ${parts.to}`;
+}
+
+/** A range split for display; `endDay` is set only when the range ends on a later day. */
+export function rangeParts(
+  start: string,
+  end: string,
+  locale: string,
+  names: Record<DayLabel, string>,
+  now = new Date(),
+) {
+  const day = formatDay(start, locale, names, now);
+  const from = formatTime(start, locale);
+  // A range that ends at midnight still belongs to the day it started, so it ends at 24:00.
+  const lastMoment = inUk(end).minus({ milliseconds: 1 });
+  if (inUk(start).hasSame(lastMoment, 'day')) {
+    const to = inUk(end).hasSame(lastMoment, 'day') ? formatTime(end, locale) : '24:00';
+    return { day, from, to, endDay: null };
   }
-  return `${startDay} ${formatTime(start, locale)} – ${formatDay(end, locale, names, now)} ${formatTime(end, locale)}`;
+  return { day, from, to: formatTime(end, locale), endDay: formatDay(end, locale, names, now) };
 }
 
 /** A date and a time picked in UK wall-clock time, as an instant in ISO 8601 (UTC). */

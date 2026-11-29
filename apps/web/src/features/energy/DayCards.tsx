@@ -1,4 +1,3 @@
-import { Leaf } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { DailyMix, DayMix } from '../../api/types';
 import { percent } from '../../lib/format';
@@ -26,7 +25,7 @@ function DayCard({ day, cleanest }: { day: DayMix; cleanest: boolean }) {
 
   return (
     <li
-      className={`flex flex-col gap-3 rounded-xl border p-4 ${cleanest ? 'border-accent bg-accent-soft/40' : 'border-line'}`}
+      className={`flex flex-col gap-3 border-t-2 pt-4 ${cleanest ? 'border-accent' : 'border-line'}`}
       aria-label={`${t(`dayTitle.${day.label}`)}, ${formatDate(`${day.date}T12:00:00Z`, locale)}`}
     >
       <div className="flex items-start justify-between gap-2">
@@ -35,10 +34,7 @@ function DayCard({ day, cleanest }: { day: DayMix; cleanest: boolean }) {
           <p className="text-sm text-muted">{formatDate(`${day.date}T12:00:00Z`, locale)}</p>
         </div>
         {cleanest && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-text">
-            <Leaf size={12} aria-hidden />
-            {t('energy.cleanest')}
-          </span>
+          <span className="text-xs font-medium text-accent">{t('energy.cleanest')}</span>
         )}
       </div>
 
@@ -47,9 +43,7 @@ function DayCard({ day, cleanest }: { day: DayMix; cleanest: boolean }) {
       ) : (
         <>
           <p>
-            <span className="text-4xl font-semibold tabular-nums tracking-tight">
-              {percent(day.cleanShare, locale)}
-            </span>{' '}
+            <span className="font-display text-5xl">{percent(day.cleanShare, locale)}</span>{' '}
             <span className="text-sm text-muted">{t('energy.clean')}</span>
           </p>
           <MixBar mix={day.mix} />
@@ -57,7 +51,7 @@ function DayCard({ day, cleanest }: { day: DayMix; cleanest: boolean }) {
             {day.mix.slice(0, 3).map((fuel) => (
               <li key={fuel.fuel} className="flex items-center gap-2">
                 <span
-                  className="size-2.5 rounded-sm"
+                  className="size-2.5 shrink-0"
                   style={{ background: fuelColor(fuel.fuel) }}
                   aria-hidden
                 />
@@ -72,7 +66,7 @@ function DayCard({ day, cleanest }: { day: DayMix; cleanest: boolean }) {
       )}
 
       {partial && day.dataUntil && (
-        <p className="mt-auto rounded-lg bg-warning-soft px-3 py-2 text-xs">
+        <p className="mt-auto border-l-2 border-[var(--fuel-solar)] pl-3 text-xs text-muted">
           {t('energy.partial', {
             time: formatTime(day.dataUntil, locale),
             available: day.slots.available,
@@ -90,7 +84,7 @@ function MixBar({ mix }: { mix: NonNullable<DayMix['mix']> }) {
   const total = mix.reduce((sum, fuel) => sum + fuel.share, 0) || 1;
   return (
     <div
-      className="flex h-3 gap-[2px] overflow-hidden rounded-full"
+      className="flex h-2 gap-[2px] overflow-hidden"
       role="img"
       aria-label={mix
         .map(

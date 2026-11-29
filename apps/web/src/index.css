@@ -1,17 +1,19 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/newsreader/opsz.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
-  --bg: #f5f6f4;
-  --surface: #ffffff;
-  --surface-2: #eef1ed;
-  --text: #17201b;
-  --muted: #5b6760;
-  --line: #dde3de;
-  --accent: #15803d;
-  --accent-soft: #dcfce7;
+  --bg: #f4f3ee;
+  --surface: #fbfaf7;
+  --surface-2: #ecebe4;
+  --text: #1b1d1a;
+  --muted: #61655f;
+  --line: #dcdbd2;
+  --accent: #1d6b45;
+  --accent-soft: #e2eee5;
   --accent-text: #ffffff;
   --danger: #b42318;
   --danger-soft: #fef0ee;
@@ -36,15 +38,15 @@
 
 .dark {
   color-scheme: dark;
-  --bg: #0f1412;
-  --surface: #171d1a;
-  --surface-2: #1f2723;
-  --text: #e6ede9;
-  --muted: #98a59e;
-  --line: #2a3430;
-  --accent: #4ade80;
-  --accent-soft: #163322;
-  --accent-text: #0b1a10;
+  --bg: #0f1110;
+  --surface: #161917;
+  --surface-2: #1f2320;
+  --text: #e8e7e1;
+  --muted: #9c9f98;
+  --line: #2b2f2b;
+  --accent: #7cc79c;
+  --accent-soft: #19281f;
+  --accent-text: #0d1a12;
   --danger: #f97066;
   --danger-soft: #3a1714;
   --warning-soft: #33290f;
@@ -78,7 +80,8 @@
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-warning-soft: var(--warning-soft);
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Newsreader Variable', ui-serif, Georgia, serif;
 }
 
 body {
@@ -86,6 +89,14 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01';
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 :focus-visible {
@@ -115,8 +126,9 @@ body {
   color: var(--accent-text);
 }
 .fc .fc-toolbar-title {
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
 }
 .fc .fc-button {
   font-size: 0.8rem;

@@ -73,12 +73,12 @@ export function ReservationCalendar({
   }
 
   const chip = (active: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${active ? 'border-fg bg-fg text-bg' : 'border-line text-muted hover:text-fg'}`;
+    `inline-flex items-center gap-1.5 rounded-sm border px-3 py-1 text-xs font-medium ${active ? 'border-fg bg-fg text-bg' : 'border-line text-muted hover:text-fg'}`;
 
   return (
     <Card className="min-w-0">
       <header className="mb-3">
-        <h2 className="text-lg font-semibold tracking-tight">{t('calendar.title')}</h2>
+        <h2 className="font-display text-2xl font-medium">{t('calendar.title')}</h2>
         <p className="mt-1 text-sm text-muted">
           {t('calendar.hint')} ({t('common.ukTime')})
         </p>
@@ -101,7 +101,7 @@ export function ReservationCalendar({
             onClick={() => setShown(charger.id)}
           >
             <span
-              className="size-2.5 rounded-full"
+              className="size-2.5 shrink-0"
               style={{ background: chargerColor(index) }}
               aria-hidden
             />

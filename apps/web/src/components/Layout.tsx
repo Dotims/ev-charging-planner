@@ -1,4 +1,4 @@
-import { Laptop, Moon, Sun, Zap } from 'lucide-react';
+import { Laptop, Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router';
 import { Toaster } from 'sonner';
@@ -17,19 +17,19 @@ export function Layout() {
   const other: Language = i18n.language === 'pl' ? 'en' : 'pl';
 
   const link = ({ isActive }: { isActive: boolean }) =>
-    `rounded-lg px-3 py-1.5 text-sm font-medium transition ${isActive ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg'}`;
+    `rounded-sm px-3 py-1.5 text-sm font-medium transition ${isActive ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg'}`;
 
   return (
     <div className="min-h-dvh">
       <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
-          <NavLink to="/" className="mr-auto flex items-center gap-2 font-semibold">
-            <span className="grid size-8 place-items-center rounded-lg bg-accent text-accent-text">
-              <Zap size={18} aria-hidden />
-            </span>
-            <span className="hidden sm:inline">{t('app.name')}</span>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3">
+          <NavLink to="/" className="mr-auto font-display text-xl font-medium">
+            {t('app.name')}
           </NavLink>
-          <nav aria-label={t('nav.label')} className="flex gap-1">
+          <nav
+            aria-label={t('nav.label')}
+            className="order-last flex w-full gap-1 sm:order-none sm:w-auto"
+          >
             <NavLink to="/" end className={link}>
               {t('nav.energy')}
             </NavLink>
@@ -41,7 +41,7 @@ export function Layout() {
             type="button"
             onClick={() => setLanguage(other)}
             aria-label={t('language.label')}
-            className="rounded-lg px-2 py-1.5 text-sm font-medium text-muted hover:text-fg"
+            className="rounded-sm px-2 py-1.5 text-sm font-medium text-muted hover:text-fg"
           >
             {other.toUpperCase()}
           </button>
@@ -50,7 +50,7 @@ export function Layout() {
             onClick={() => setTheme(NEXT_THEME[theme])}
             aria-label={`${t('theme.change')}: ${t(`theme.${theme}`)}`}
             title={t(`theme.${theme}`)}
-            className="grid size-8 place-items-center rounded-lg text-muted hover:text-fg"
+            className="grid size-8 place-items-center rounded-sm text-muted hover:text-fg"
           >
             <ThemeIcon size={18} aria-hidden />
           </button>

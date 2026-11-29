@@ -105,9 +105,9 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
 
   return (
     <Card>
-      <h2 className="mb-4 text-lg font-semibold tracking-tight">{t('form.title')}</h2>
+      <h2 className="mb-5 font-display text-2xl font-medium">{t('form.title')}</h2>
       {prefill.fromWindow && (
-        <p className="mb-4 rounded-lg bg-accent-soft px-3 py-2 text-sm">{t('form.fromWindow')}</p>
+        <p className="mb-4 rounded-sm bg-accent-soft px-3 py-2 text-sm">{t('form.fromWindow')}</p>
       )}
       <form onSubmit={submit} className="space-y-5" noValidate>
         <fieldset>
@@ -116,7 +116,7 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
             {chargers.map((option, index) => (
               <label
                 key={option.id}
-                className="flex cursor-pointer items-center gap-3 rounded-xl border border-line p-3 has-checked:border-accent has-checked:bg-accent-soft/50 has-focus-visible:outline-2 has-focus-visible:outline-accent"
+                className="flex cursor-pointer items-center gap-3 rounded-sm border border-line p-3 has-checked:border-accent has-checked:bg-accent-soft/50 has-focus-visible:outline-2 has-focus-visible:outline-accent"
               >
                 <input
                   type="radio"
@@ -127,7 +127,7 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
                   className="sr-only"
                 />
                 <span
-                  className="size-3 shrink-0 rounded-full"
+                  className="size-2.5 shrink-0"
                   style={{ background: chargerColor(index) }}
                   aria-hidden
                 />
@@ -152,7 +152,7 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
               min={today}
               max={lastDay}
               onChange={(event) => change(setDate)(event.target.value)}
-              className="mt-1 block w-full rounded-lg border border-line bg-surface px-3 py-2 font-normal"
+              className="mt-1 block w-full rounded-sm border border-line bg-surface px-3 py-2 font-normal"
               required
             />
           </label>
@@ -161,7 +161,7 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
             <select
               value={time}
               onChange={(event) => change(setTime)(event.target.value)}
-              className="mt-1 block w-full rounded-lg border border-line bg-surface px-3 py-2 font-normal"
+              className="mt-1 block w-full rounded-sm border border-line bg-surface px-3 py-2 font-normal"
             >
               {(times.includes(time) ? times : [time, ...times]).map((slot) => (
                 <option key={slot} value={slot}>
@@ -207,7 +207,7 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
         <button
           type="submit"
           disabled={create.isPending || inPast || !start}
-          className="w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-text hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-accent-text hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {create.isPending ? t('form.submitting') : t('form.submit')}
         </button>
@@ -244,7 +244,7 @@ function ConflictNotice({
   const free = chargers.filter((candidate) => details.freeChargerIds.includes(candidate.id));
 
   return (
-    <div role="alert" className="space-y-3 rounded-xl bg-danger-soft p-4 text-sm">
+    <div role="alert" className="space-y-3 rounded-sm bg-danger-soft p-4 text-sm">
       <p className="font-semibold">
         {t('conflict.title', { charger: `${charger.code} ${charger.name}` })}
       </p>
@@ -258,7 +258,7 @@ function ConflictNotice({
       <button
         type="button"
         onClick={() => onTakeStart(details.nextFreeStart)}
-        className="block rounded-lg bg-surface px-3 py-2 text-left font-medium hover:bg-surface-2"
+        className="block rounded-sm bg-surface px-3 py-2 text-left font-medium hover:bg-surface-2"
       >
         {t('conflict.next', { range: range(details.nextFreeStart, nextEnd) })}
       </button>
@@ -271,7 +271,7 @@ function ConflictNotice({
                 key={option.id}
                 type="button"
                 onClick={() => onTakeCharger(option.id)}
-                className="rounded-lg bg-surface px-3 py-1.5 font-medium hover:bg-surface-2"
+                className="rounded-sm bg-surface px-3 py-1.5 font-medium hover:bg-surface-2"
               >
                 {option.code} · {option.name}
               </button>
