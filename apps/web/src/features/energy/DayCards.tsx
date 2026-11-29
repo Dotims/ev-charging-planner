@@ -43,7 +43,9 @@ function DayCard({ day, cleanest }: { day: DayMix; cleanest: boolean }) {
       ) : (
         <>
           <p>
-            <span className="font-display text-5xl">{percent(day.cleanShare, locale)}</span>{' '}
+            <span className="font-display text-5xl font-medium">
+              {percent(day.cleanShare, locale)}
+            </span>{' '}
             <span className="text-sm text-muted">{t('energy.clean')}</span>
           </p>
           <MixBar mix={day.mix} />

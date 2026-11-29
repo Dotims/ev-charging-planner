@@ -13,8 +13,7 @@
     "check": "pnpm typecheck && pnpm lint && pnpm test"
   },
   "dependencies": {
-    "@fontsource-variable/newsreader": "5.3.0",
-    "@fontsource-variable/schibsted-grotesk": "5.3.0",
+    "@fontsource-variable/ibm-plex-sans": "5.3.0",
     "@fullcalendar/core": "6.1.22",
     "@fullcalendar/interaction": "6.1.22",
     "@fullcalendar/list": "6.1.22",

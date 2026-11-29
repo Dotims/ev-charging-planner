@@ -31,7 +31,9 @@ export function ReservationsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="font-display text-3xl font-normal sm:text-4xl">{t('reservations.title')}</h1>
+        <h1 className="font-display text-3xl font-semibold sm:text-4xl">
+          {t('reservations.title')}
+        </h1>
         <p className="mt-2 max-w-3xl text-sm text-muted">{t('reservations.subtitle')}</p>
       </header>
       {chargers.isError ? (

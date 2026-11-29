@@ -12,7 +12,7 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
 export function SectionTitle({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <header className="mb-5">
-      <h2 className="font-display text-2xl font-medium">{title}</h2>
+      <h2 className="font-display text-xl font-semibold">{title}</h2>
       {subtitle && <p className="mt-1 max-w-3xl text-sm text-muted">{subtitle}</p>}
     </header>
   );
@@ -118,7 +118,7 @@ export function ConfirmDialog({
       aria-labelledby="confirm-title"
       className="m-auto w-[min(26rem,calc(100%-2rem))] rounded-md border border-line bg-surface p-6 text-fg backdrop:bg-black/40"
     >
-      <h2 id="confirm-title" className="font-display text-xl font-medium">
+      <h2 id="confirm-title" className="font-display text-lg font-semibold">
         {title}
       </h2>
       <p className="mt-2 text-sm text-muted">{body}</p>

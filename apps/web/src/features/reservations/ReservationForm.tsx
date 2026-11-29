@@ -105,7 +105,7 @@ export function ReservationForm({ chargers, prefill }: { chargers: Charger[]; pr
 
   return (
     <Card>
-      <h2 className="mb-5 font-display text-2xl font-medium">{t('form.title')}</h2>
+      <h2 className="mb-5 font-display text-xl font-semibold">{t('form.title')}</h2>
       {prefill.fromWindow && (
         <p className="mb-4 rounded-sm bg-accent-soft px-3 py-2 text-sm">{t('form.fromWindow')}</p>
       )}

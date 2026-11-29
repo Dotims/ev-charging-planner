@@ -78,7 +78,7 @@ export function ReservationCalendar({
   return (
     <Card className="min-w-0">
       <header className="mb-3">
-        <h2 className="font-display text-2xl font-medium">{t('calendar.title')}</h2>
+        <h2 className="font-display text-xl font-semibold">{t('calendar.title')}</h2>
         <p className="mt-1 text-sm text-muted">
           {t('calendar.hint')} ({t('common.ukTime')})
         </p>

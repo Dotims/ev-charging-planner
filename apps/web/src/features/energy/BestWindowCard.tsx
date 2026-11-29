@@ -94,11 +94,13 @@ function WindowTime({
       <span className="sr-only">{formatRange(start, end, i18n.language, days)}</span>
       <span aria-hidden className="flex flex-wrap items-baseline gap-x-3">
         <span className="first-letter:uppercase text-lg text-muted">{parts.day}</span>
-        <span className="font-display text-5xl font-normal sm:text-6xl">
+        <span className="font-display text-5xl font-medium sm:text-6xl">
           {parts.from}
           <span className="px-2 text-muted">–</span>
           {parts.endDay && (
-            <span className="pr-2 font-sans text-lg text-muted">{parts.endDay}</span>
+            <span className="pr-2 text-lg font-normal tracking-normal text-muted">
+              {parts.endDay}
+            </span>
           )}
           {parts.to}
         </span>

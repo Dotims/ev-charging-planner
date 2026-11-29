@@ -84,7 +84,7 @@ export function MyReservations({ chargers }: { chargers: Charger[] }) {
     <Card>
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <div className="mr-auto">
-          <h2 className="font-display text-2xl font-medium">{t('mine.title')}</h2>
+          <h2 className="font-display text-xl font-semibold">{t('mine.title')}</h2>
           <p className="mt-1 text-sm text-muted">{t('mine.note')}</p>
         </div>
         {all.length > 0 && (

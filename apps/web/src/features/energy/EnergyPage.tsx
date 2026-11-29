@@ -26,7 +26,7 @@ export function EnergyPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="max-w-3xl font-display text-3xl font-normal text-balance sm:text-4xl">
+        <h1 className="max-w-3xl font-display text-3xl font-semibold text-balance sm:text-4xl">
           {t('app.tagline')}
         </h1>
       </div>
