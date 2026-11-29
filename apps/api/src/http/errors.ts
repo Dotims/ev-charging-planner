@@ -34,11 +34,9 @@ export function errorHandler(error: FastifyError, request: FastifyRequest, reply
       field: [error.validationContext, ...issue.instancePath.split('/').filter(Boolean)].join('.'),
       message: issue.message,
     }));
-    return reply
-      .status(400)
-      .send({
-        error: { code: 'VALIDATION_ERROR', message: 'The request is invalid', details: { issues } },
-      });
+    return reply.status(400).send({
+      error: { code: 'VALIDATION_ERROR', message: 'The request is invalid', details: { issues } },
+    });
   }
   if (error.statusCode && error.statusCode < 500) {
     return reply
